@@ -2192,7 +2192,15 @@ textarea {
   min-width: 0;
 }
 
-.info-btn {
+.exercise-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.info-btn,
+.history-btn {
   display: inline-grid;
   place-items: center;
   width: 22px;
@@ -2211,9 +2219,42 @@ textarea {
   cursor: pointer;
 }
 
-.info-btn:hover {
+.history-btn {
+  font-style: normal;
+}
+
+.history-btn svg {
+  display: block;
+}
+
+.info-btn:hover,
+.history-btn:hover {
   color: var(--text);
   border-color: var(--text);
+}
+
+.last-sets {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.last-sets li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.last-sets li span {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 
 .exercise-how {

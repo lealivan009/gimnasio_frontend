@@ -26,6 +26,7 @@ import {
   type WorkoutLog,
 } from "../api/gym";
 import { ExerciseHowTo } from "../components/ExerciseHowTo";
+import { ExerciseLastTime } from "../components/ExerciseLastTime";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { MonthCalendar } from "../components/MonthCalendar";
 import { SkeletonCalendar } from "../components/Skeleton";
@@ -742,7 +743,15 @@ function TrainingDay({
                       <div>
                         <div className="exercise-name">
                           <strong>{exercise.exerciseName}</strong>
-                          <ExerciseHowTo exerciseId={exercise.exerciseId} name={exercise.exerciseName} notes={exercise.notes} />
+                          <span className="exercise-tools">
+                            <ExerciseHowTo exerciseId={exercise.exerciseId} name={exercise.exerciseName} notes={exercise.notes} />
+                            <ExerciseLastTime
+                              exerciseId={exercise.exerciseId}
+                              name={exercise.exerciseName}
+                              timed={timed}
+                              before={logDate}
+                            />
+                          </span>
                         </div>
                         <p className="cell-note">
                           Objetivo {exercise.targetSets}×
